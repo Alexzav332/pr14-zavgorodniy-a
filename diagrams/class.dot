@@ -1,0 +1,19 @@
+digraph classes {
+  graph [rankdir=TB, fontname="Helvetica", dpi=220, nodesep=0.6, ranksep=0.9, label="Практическая работа №14. Диаграмма классов (вариант 3)", labelloc=t, fontsize=18];
+  node  [fontname="Helvetica", fontsize=12, shape=record, style=filled, fillcolor="#EEF3FB", color="#3b5b92"];
+  edge  [fontname="Helvetica", fontsize=12];
+
+  Emp [label="{«record»\nEmployeePerformance|+ salary : double\l+ kpiPercent : double\l+ rating : int\l+ years : int\l}"];
+  Calc [label="{BonusCalculator|~ MAX_BONUS : double = 30000  «вар. 3, А»\l~ KPI_THRESHOLD : double = 80\l~ BASE_RATE, HIGH_KPI_RATE : double\l~ RATING_BONUS, SENIORITY_BONUS : double\l|+ calculate(p : EmployeePerformance) : double\l- validate(p : EmployeePerformance) : void\l}", fillcolor="#E3F4E1", color="#2e7d32"];
+  Test [label="{BonusCalculatorTest «JUnit 5»|boundary tests: boundaryAtEightyPercent,\l  kpiBoundaryTest, capBoundaryTest\linvalid input tests: negativeSalaryMustBeRejected,\l  negativeKpiMustBeRejected, invalidKpiRangeTest,\l  invalidRatingMustBeRejected, negativeYearsMustBeRejected\lcomposition tests (R1): baseCalculationTest,\l  rateCompositionTest, ratingInfluenceTest\lindependence test (R4): testOrderIndependenceTest\lcap tests (вар. 3, А): maxBonusCapTest\lparameterized tests: kpiBoundaryTest,\l  invalidKpiRangeTest, addRatingBonusTest(rating)  «Б»\l}", fillcolor="#E3F4E1", color="#2e7d32"];
+  Self [label="{SelfCheck||+ main(args : String[]) : void\l~ base() : void\l~ partA() : void\l~ partB() : void\l~ addRatingBonusTest(rating : int) : boolean\l}"];
+  Runner [label="{CsvRunner|- calculator : BonusCalculator\l|+ run(file : Path) : Result\l}"];
+  Main [label="{Main||+ main(args : String[]) : void\l}"];
+
+  Calc -> Emp [style=dashed, arrowhead=open, label="использует"];
+  Test -> Calc [style=dashed, arrowhead=open, label="тестирует"];
+  Test -> Emp [style=dashed, arrowhead=open, label="создаёт"];
+  Self -> Calc [style=dashed, arrowhead=open, label="проверяет"];
+  Runner -> Calc [style=dashed, arrowhead=open, label="использует"];
+  Main -> Runner [style=dashed, arrowhead=open, label="создаёт"];
+}

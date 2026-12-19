@@ -1,0 +1,30 @@
+digraph activity {
+  graph [rankdir=TB, fontname="Helvetica", dpi=220, nodesep=0.5, ranksep=0.42, label="Практическая работа №14. Activity-диаграмма цикла test-first (вариант 3)", labelloc=t, fontsize=18];
+  node  [fontname="Helvetica", fontsize=13, style="rounded,filled", fillcolor="#EEF3FB", color="#3b5b92", shape=box];
+  edge  [fontname="Helvetica", fontsize=12];
+
+  start [label="Начало", shape=circle, style=filled, fillcolor="#222222", fontcolor=white, width=0.6];
+  n1 [label="Прочитать правила R1–R5 и существующий код BonusCalculator"];
+  n2 [label="Выделить граничные случаи:\nKPI 79.99 / 80.00 (R3), salary 0 / −1 (R2),\nrating 0 / 1 / 5 / 6, years −1 / 0 / 5 / 6,\nKPI 0 / 100 / 101", fillcolor="#E3F4E1", color="#2e7d32"];
+  nA [label="Часть А: проверить новую границу –\nлимит премии 30000 (199999 / 200000 / 200001)", fillcolor="#E3F4E1", color="#2e7d32"];
+  n3 [label="Написать тест\n(Arrange – Act – Assert;\nчасть Б: addRatingBonusTest(int rating))"];
+  n4 [label="Тест падает ожидаемо?", shape=diamond, style=filled, fillcolor="#FFF6D6", color="#b08900"];
+  n5 [label="Исправить минимальный участок реализации\n(>= 80, validate(), Math.min(.., MAX_BONUS))"];
+  n6 [label="Запустить весь набор тестов (mvn test)"];
+  n7 [label="Все тесты зелёные?", shape=diamond, style=filled, fillcolor="#FFF6D6", color="#b08900"];
+  n8 [label="Остались непроверенные случаи?", shape=diamond, style=filled, fillcolor="#FFF6D6", color="#b08900"];
+  n9 [label="Добавить следующий случай\nи сопоставить тесты с правилами R1–R5"];
+  nR [label="Refactor: убрать дубли,\nповторно запустить весь набор"];
+  end [label="Завершение", shape=doublecircle, style=filled, fillcolor="#222222", fontcolor=white, width=1.1];
+
+  start -> n1 -> n2 -> nA -> n3 -> n4;
+  n4 -> n3 [label="нет (тест зелёный:\nусилить тест)", constraint=false, color="#3b5b92"];
+  n4 -> n5 [label="да (Red)"];
+  n5 -> n6 -> n7;
+  n7 -> n5 [label="нет", constraint=false, color="#b71c1c"];
+  n7 -> n8 [label="да (Green)"];
+  n8 -> n9 [label="да"];
+  n9 -> n3 [label="back-edge:\nследующий тест", constraint=false, color="#3b5b92"];
+  n8 -> nR [label="нет"];
+  nR -> end;
+}
